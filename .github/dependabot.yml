@@ -15,6 +15,16 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # These ship with the .NET runtime; their next major belongs with a move off
+      # net10.0 (LTS), not a lone bump that fails restore with NU1605.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.EntityFrameworkCore*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.Security.Cryptography.Pkcs"
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
